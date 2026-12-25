@@ -40,7 +40,7 @@ export const en: Content = {
       },
       infra: {
         title: "Infrastructure and DevOps",
-        text: "Server setup, containers and deployment for the software we deliver.",
+        text: "Server setup, containers and deployment on AWS, Google Cloud or your own servers.",
       },
     },
   },

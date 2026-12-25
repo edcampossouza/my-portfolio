@@ -14,7 +14,7 @@ export function Contact({ contact }: { contact: Content["contact"] }) {
         </a>
         {site.whatsapp && (
           <a
-            href={`https://wa.me/${site.whatsapp}`}
+            href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}`}
             className="btn-secondary"
           >
             <BsWhatsapp className="h-5 w-5" aria-hidden="true" />

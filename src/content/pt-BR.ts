@@ -40,7 +40,7 @@ export const ptBR: Content = {
       },
       infra: {
         title: "Infraestrutura e DevOps",
-        text: "Configuração de servidores, contêineres e implantação do software que entregamos.",
+        text: "Configuração de servidores, contêineres e implantação na AWS, no Google Cloud ou em servidores próprios.",
       },
     },
   },
