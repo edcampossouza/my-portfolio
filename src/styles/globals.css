@@ -2,34 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+@layer base {
+  :root {
+    color-scheme: light;
+    --canvas: 255 255 255;
+    --surface: 245 247 250;
+    --line: 217 223 232;
+    --ink: 13 27 52;
+    --muted: 78 92 117;
+    --accent: 29 85 214;
+    --accent-hover: 22 67 173;
+    --on-accent: 255 255 255;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --canvas: 10 19 36;
+    --surface: 16 28 50;
+    --line: 40 55 84;
+    --ink: 236 241 249;
+    --muted: 163 176 200;
+    --accent: 125 167 255;
+    --accent-hover: 160 191 255;
+    --on-accent: 10 19 36;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold transition-colors;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-accent-hover;
+  }
 
-@font-face {
-  font-family: "burtons";
-  src: url("../../public/Burtons.otf");
+  .btn-secondary {
+    @apply btn border border-line text-ink hover:border-ink;
+  }
 }

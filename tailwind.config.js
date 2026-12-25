@@ -1,19 +1,25 @@
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: "class",
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-
-    // Or if using `src` directory:
-    "./src/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
-    fontFamily: {
-      burtons: ["Burtons", "sans-serif"],
+    extend: {
+      colors: {
+        canvas: token("canvas"),
+        surface: token("surface"),
+        line: token("line"),
+        ink: token("ink"),
+        muted: token("muted"),
+        accent: token("accent"),
+        "accent-hover": token("accent-hover"),
+        "on-accent": token("on-accent"),
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      },
     },
-    extend: {},
   },
   plugins: [],
 };
